@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import "./globals.css"
 import { Preahvihear } from "next/font/google"
 import { I18nProvider } from "@/contexts/I18nProvider"
+import { AnalyticsTracker } from "@/components/AnalyticsTracker"
 
 const preahvihear = Preahvihear({
   weight: ["400"],
@@ -23,6 +24,7 @@ export default function RootLayout({
       <body className={preahvihear.className}>
         <I18nProvider>
           {children}
+          <AnalyticsTracker />
         </I18nProvider>
       </body>
     </html>

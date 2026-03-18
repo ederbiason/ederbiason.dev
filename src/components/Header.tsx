@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next"
 import { CgMenuGridO } from "react-icons/cg"
 import { FaAngleDown, FaAt, FaBook, FaEnvelope, FaFolder, FaGithub, FaGlobe, FaHome, FaLinkedin, FaMoon, FaSun, FaTimes, FaUser } from "react-icons/fa"
 
-export function Header() {
+export function Header({ isDashboard = false }: { isDashboard?: boolean }) {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false)
     const [isDarkMode, setIsDarkMode] = useState<boolean>(false)
     const [isLangMenuOpen, setIsLangMenuOpen] = useState<boolean>(false)
@@ -74,22 +74,25 @@ export function Header() {
         <header className="bg-background fixed bottom-0 md:top-0 md:bottom-auto left-0 w-full z-50">
             <nav className="mx-4 md:mx-10 lg:mx-20 xl:mx-44 md:pt-8 md:pb-2 py-4 flex items-center justify-between md:text-sm lg:text-base">
                 <div className="absolute md:left-2 top-0 lg:left-6 md:flex md:flex-col items-center hidden">
-                    <div className="h-64 w-[1px] bg-textColor"></div>
 
-                    <div className="mt-3 flex flex-col gap-3 text-textColor">
-                        <Link href="https://www.linkedin.com/in/eder-biason-b0a7b920b/" target="_blank">
-                            <FaLinkedin size={24} className="hover:text-titleColor cursor-pointer" />
-                        </Link>
-                        <Link href="https://github.com/ederbiason" target="_blank">
-                            <FaGithub size={24} className="hover:text-titleColor cursor-pointer" />
-                        </Link>
-                        <Link href="mailto:ederbiason.eh@hotmail.com">
-                            <FaEnvelope size={24} className="hover:text-titleColor cursor-pointer" />
-                        </Link>
-                    </div>
+                    {!isDashboard && (
+                        <><div className="h-64 w-[1px] bg-textColor"></div>
+
+                            <div className="mt-3 flex flex-col gap-3 text-textColor">
+                                <Link href="https://www.linkedin.com/in/eder-biason-b0a7b920b/" target="_blank">
+                                    <FaLinkedin size={24} className="hover:text-titleColor cursor-pointer" />
+                                </Link>
+                                <Link href="https://github.com/ederbiason" target="_blank">
+                                    <FaGithub size={24} className="hover:text-titleColor cursor-pointer" />
+                                </Link>
+                                <Link href="mailto:ederbiason.eh@hotmail.com">
+                                    <FaEnvelope size={24} className="hover:text-titleColor cursor-pointer" />
+                                </Link>
+                            </div></>
+                    )}
                 </div>
 
-                <Link href="#home" className="text-titleColor text-bold text-sm md:text-base lg:text-lg">
+                <Link href={isDashboard ? "/" : "#home"} className="text-titleColor text-bold text-sm md:text-base lg:text-lg">
                     <span className="text-customPurple">&#60;</span>Eder Biason <span className="text-customPurple">/&#62;</span>
                 </Link>
 
@@ -98,7 +101,7 @@ export function Header() {
                         } md:bottom-auto md:left-auto md:flex md:items-center md:shadow-none md:p-0`}
                 >
                     <ul className="grid grid-cols-3 px-10 py-5 justify-items-center md:flex md:px-0 md:py-0 gap-14 md:gap-5 lg:gap-10">
-                        {menuItems.map((item) => (
+                        {!isDashboard && menuItems.map((item) => (
                             <li key={item.href} className="flex items-center gap-2">
                                 <Link
                                     href={item.href}
