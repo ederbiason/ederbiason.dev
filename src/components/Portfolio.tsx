@@ -34,7 +34,7 @@ export function Portfolio() {
     const { t } = useTranslation()
 
     const projects = t("portfolio.projects", { returnObjects: true }) as Project[]
-    const projectIcons = [<FaPoop />, <FaShoppingCart />, <FaBriefcaseMedical />, <FaUser />, <FaVideo />]
+    const projectIcons = [<FaPoop key="1" />, <FaShoppingCart key="2" />, <FaBriefcaseMedical key="3" />, <FaUser key="4" />, <FaVideo key="5" />]
 
     return (
         <section id="portfolio" className="mt-12 md:mt-32">
